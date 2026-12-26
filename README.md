@@ -53,6 +53,8 @@ Once anything's in, the app gives you:
 
 ## Architecture
 
+![Folio architecture: Text, PDFs and voice notes become text, personal identifiers are removed, and Claude Sonnet 4.5 fills one structured record, with Haiku as backup. Photos go straight to Claude vision, which returns the same record. The record is saved in MongoDB. For chat, the four closest passages are retrieved and Sonnet streams an answer with citations.](docs/architecture.svg)
+
 ### Deployment topology
 
 ```mermaid
@@ -139,11 +141,11 @@ flowchart TB
     Input --> Type{Type?}
     Type -->|text| Scrub[PII scrub regex]
     Type -->|PDF| PDF[PDF text extraction]
-    Type -->|image| Vision[Claude vision OCR<br/>or Gemini fallback]
+    Type -->|image| Vision[Claude vision, returns JSON<br/>or Gemini fallback]
     Type -->|voice| Whisper[OpenAI Whisper transcription]
 
     PDF --> Scrub
-    Vision --> Scrub
+    Vision --> Parse
     Whisper --> Scrub
 
     Scrub --> Cache{Redis cache hit?}

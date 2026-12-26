@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" width="960" height="478" role="img" aria-labelledby="folio-clinical-multimodal-rag-title folio-clinical-multimodal-rag-desc">
+<title id="folio-clinical-multimodal-rag-title">Folio architecture</title>
+<desc id="folio-clinical-multimodal-rag-desc">Text, PDFs and voice notes become text, personal identifiers are removed, and Claude Sonnet 4.5 fills one structured record, with Haiku as backup. Photos go straight to Claude vision, which returns the same record. The record is saved in MongoDB. For chat, the four closest passages are retrieved and Sonnet streams an answer with citations.</desc>
+<defs>
+<marker id="folio-clinical-multimodal-rag-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6f6a62"/></marker>
+<marker id="folio-clinical-multimodal-rag-link" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3f6c8c"/></marker>
+<marker id="folio-clinical-multimodal-rag-accent" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b5543a"/></marker>
+</defs>
+<rect width="960" height="478" rx="10" fill="#f4f0e8"/>
+<rect x="200" y="32" width="176" height="276" rx="8" fill="rgba(30,28,25,0.025)" stroke="rgba(30,28,25,0.16)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<rect x="212" y="26" width="98" height="12" rx="2" fill="#f4f0e8"/>
+<text x="216" y="35" fill="#8c857b" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">READ BY FILE TYPE</text>
+<path d="M168,172 L192,172 L192,84 L216,84" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M168,172 L216,172" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M168,172 L192,172 L192,260 L216,260" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M360,84 L864,84 L864,140" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M360,172 L408,172" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M360,260 L380,260 L380,172 L408,172" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M552,172 L600,172" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M744,172 L792,172" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M864,204 L864,325" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M792,357 L744,357" fill="none" stroke="#6f6a62" stroke-width="1.2" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<path d="M600,357 L96,357 L96,204" fill="none" stroke="#6f6a62" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#folio-clinical-multimodal-rag-arrow)"/>
+<rect x="535" y="60" width="106" height="12" rx="2" fill="#f4f0e8"/>
+<text x="588" y="69" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">SAME RECORD FORMAT</text>
+<rect x="753" y="154" width="30" height="12" rx="2" fill="#f4f0e8"/>
+<text x="768" y="163" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">SAVE</text>
+<rect x="257" y="351" width="182" height="12" rx="2" fill="#f4f0e8"/>
+<text x="348" y="360" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.06em" text-anchor="middle">ANSWER WITH LINKS TO THE REPORTS</text>
+<rect x="24" y="140" width="144" height="64" rx="6" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<rect x="36" y="150" width="45" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
+<text x="40" y="159" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">PATIENT</text>
+<text x="36" y="178" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Health report</text>
+<text x="36" y="192" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">text · file · voice</text>
+<rect x="216" y="52" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="228" y="62" width="35" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="232" y="71" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">PHOTO</text>
+<text x="228" y="90" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Read the image</text>
+<text x="228" y="104" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Claude vision</text>
+<rect x="216" y="140" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="228" y="150" width="61" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="232" y="159" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">TEXT · PDF</text>
+<text x="228" y="178" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Read the words</text>
+<text x="228" y="192" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">pdfplumber</text>
+<rect x="216" y="228" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="228" y="238" width="35" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="232" y="247" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">VOICE</text>
+<text x="228" y="266" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Transcribe</text>
+<text x="228" y="280" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Whisper</text>
+<rect x="408" y="140" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="420" y="150" width="45" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="424" y="159" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">PRIVACY</text>
+<text x="420" y="178" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Remove identifiers</text>
+<text x="420" y="192" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">SSN · phone · DOB</text>
+<rect x="600" y="140" width="144" height="64" rx="6" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
+<rect x="612" y="150" width="61" height="12" rx="2" fill="none" stroke="#b5543a" stroke-width="0.8"/>
+<text x="616" y="159" fill="#b5543a" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">SONNET 4.5</text>
+<text x="612" y="178" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Fill the record</text>
+<text x="612" y="192" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Haiku as backup</text>
+<rect x="792" y="140" width="144" height="64" rx="6" fill="#ebe4d6" stroke="#6f6a62" stroke-width="1"/>
+<rect x="804" y="150" width="45" height="12" rx="2" fill="none" stroke="#6f6a62" stroke-width="0.8"/>
+<text x="808" y="159" fill="#6f6a62" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">MONGODB</text>
+<text x="804" y="178" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Health record</text>
+<text x="804" y="192" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">separate per user</text>
+<rect x="792" y="325" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="804" y="335" width="40" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="808" y="344" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">SEARCH</text>
+<text x="804" y="363" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Find 4 passages</text>
+<text x="804" y="377" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">embeddings</text>
+<rect x="600" y="325" width="144" height="64" rx="6" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<rect x="612" y="335" width="29" height="12" rx="2" fill="none" stroke="#1e1c19" stroke-width="0.8"/>
+<text x="616" y="344" fill="#1e1c19" font-size="7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.14em">CHAT</text>
+<text x="612" y="363" fill="#1e1c19" font-size="12" font-weight="600" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Cited answer</text>
+<text x="612" y="377" fill="#6f6a62" font-size="9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">Sonnet 4.5 · stream</text>
+<line x1="24" y1="438" x2="936" y2="438" stroke="rgba(30,28,25,0.12)" stroke-width="0.8"/>
+<rect x="24" y="454" width="16" height="10" rx="2" fill="#f6e7e0" stroke="#b5543a" stroke-width="1"/>
+<text x="48" y="462" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">FOCAL: THE EXTRACTOR</text>
+<rect x="184" y="454" width="16" height="10" rx="2" fill="#fffdf9" stroke="#1e1c19" stroke-width="1"/>
+<text x="208" y="462" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">STEP</text>
+<rect x="254" y="454" width="16" height="10" rx="2" fill="#fffdf9" stroke="#6f6a62" stroke-width="1"/>
+<text x="278" y="462" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">INPUT / OUTPUT</text>
+<rect x="380" y="454" width="16" height="10" rx="2" fill="#ebe4d6" stroke="#6f6a62" stroke-width="1"/>
+<text x="404" y="462" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">DATA STORE</text>
+<line x1="484" y1="459" x2="500" y2="459" stroke="#6f6a62" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="508" y="462" fill="#6f6a62" font-size="8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" letter-spacing="0.08em">SIDE PATH</text>
+</svg>
