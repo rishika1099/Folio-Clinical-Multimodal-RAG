@@ -21,7 +21,7 @@ Same prompt, same scorer, same gold set. Sub-cent costs throughout.
 | Claude Sonnet 4.5 | Anthropic | **85.1%** | 78.7% | 91.1% | **5.8%** | $0.2441 |
 | OpenAI GPT-4.1 | OpenAI | 84.4% | 78.3% | 86.7% | **5.3%** | $0.1062 |
 
-**Takeaway.** Haiku wins macro-F1 (it doesn't regress on hard sections like Sonnet does) but pays for it with ~2× hallucination on value-bearing fields. Sonnet and GPT-4.1 sit within 0.5 pts of each other on micro-F1, halving hallucination, at 3× and ~1.3× Haiku's cost respectively. This eval is exactly *why* Folio routes the hot path through Haiku and reserves Sonnet for the high-confidence consensus path.
+**Takeaway.** Haiku wins macro-F1 (it doesn't regress on hard sections like Sonnet does) but pays for it with ~2× hallucination on value-bearing fields. Sonnet and GPT-4.1 sit within 0.5 pts of each other on micro-F1, halving hallucination, at 3× and ~1.3× Haiku's cost respectively. This eval is exactly *why* Folio extracts with Sonnet by default and keeps Haiku as the fallback (and as the primary model only when `EXTRACT_SAFE_MODE=false`).
 
 ## Multi-LLM consensus - live (Haiku + Sonnet + GPT-4.1)
 

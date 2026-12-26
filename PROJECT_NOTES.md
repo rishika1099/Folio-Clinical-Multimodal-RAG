@@ -38,10 +38,10 @@ Deployed free-forever via Vercel (frontend) + Render (backend) + Atlas M0 (Mongo
 
 | Input | Path | Models used |
 |---|---|---|
-| Free text | `POST /api/ingest/text` | Claude Haiku → JSON via streaming |
-| PDF | `POST /api/ingest/pdf` | `pdfplumber` for native text → Claude Haiku JSON; if image-only PDF, rasterize 10 pages → Gemini Flash vision OCR → Claude Haiku JSON |
+| Free text | `POST /api/ingest/text` | Claude Sonnet → JSON via streaming |
+| PDF | `POST /api/ingest/pdf` | `pdfplumber` for native text → Claude Sonnet JSON; if image-only PDF, rasterize 10 pages → Gemini Flash vision OCR → Claude Sonnet JSON |
 | Photo | `POST /api/ingest/image` | Claude Sonnet **vision-clinical** prompt: returns the unified schema directly. Handles *both* body-part photos (fills `symptoms` with visible findings + `red_flags` for concerning features) and paper-report photos in one pass. |
-| Voice | `POST /api/ingest/voice` | Whisper (`whisper-1`) for ASR → Claude Haiku JSON |
+| Voice | `POST /api/ingest/voice` | Whisper (`whisper-1`) for ASR → Claude Sonnet JSON |
 
 All four converge on the same `ExtractedReport` schema (`backend/app/schemas.py`) so persistence, embedding, and downstream suggestions are identical regardless of input modality.
 
@@ -135,7 +135,7 @@ Original image bytes are stored in GridFS (`backend/app/storage.py`) so the repo
 
 | Task | Primary | Fallback | Reason |
 |---|---|---|---|
-| Hot-path extraction | Claude Haiku 4.5 | Gemini 2.5 Flash | lowest TTFT among frontier models, prompt-cacheable |
+| Hot-path extraction | Claude Sonnet 4.5 | Claude Haiku 4.5 | fewer made-up values on the live eval (5.8% vs 13.1%); `EXTRACT_SAFE_MODE=false` switches to Haiku with a Gemini 2.5 Flash fallback |
 | Vision OCR | Gemini 2.5 Flash | Claude Sonnet 4.6 | fastest multi-page document vision; fallback for handwriting |
 | Voice | Whisper-1 | Gemini 2.5 Flash | best English ASR including medical vocab |
 | Medical reasoning | Claude Sonnet 4.6 | GPT-4.1 | calibrated about uncertainty, says "insufficient data" |
